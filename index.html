@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The CEO Dashboard · Full Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F5F0E8;--warm:#E8DFD3;--white:#FFFFFF;--dark:#2D2320;--mid:#7A6B62;
+  --berry:#A8174A;--pink:#F2B8C6;--gingham:#E8A0A0;--sage:#6B8856;--dark-sage:#3D5230;--burgundy:#7A1B1B;
+  --font-display:'Playfair Display',Georgia,serif;--font-body:'DM Sans',-apple-system,sans-serif;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-full:999px;
+  --shadow-card:0 2px 12px rgba(45,35,32,.06);--shadow-lift:0 4px 20px rgba(45,35,32,.10);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-body);background:var(--cream);color:var(--dark);line-height:1.65;padding:30px 24px 64px;}
+.wrap{max-width:760px;margin:0 auto;}
+h1{font-family:var(--font-display);font-size:38px;font-weight:800;line-height:1.12;}
+h2{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.2;}
+h3{font-family:var(--font-display);font-size:17px;font-weight:600;}
+p{font-size:14.5px;color:var(--dark);margin-bottom:12px;}
+.lead{font-size:16px;color:var(--mid);}
+.divider{width:48px;height:3px;background:var(--berry);border-radius:2px;margin:14px 0 18px;}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:1.5px solid var(--berry);color:var(--berry);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:var(--radius-full);}
+.badge::before{content:'';width:6px;height:6px;background:var(--berry);border-radius:50%;}
+.section{margin-top:38px;}
+.step-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+.card{background:var(--white);border:1px solid var(--warm);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-card);margin:16px 0;}
+.card-accent-berry{border-left:4px solid var(--berry);}
+.card-accent-sage{border-left:4px solid var(--sage);}
+.prompt-box{background:#FBF7F2;border:1px solid var(--warm);border-left:4px solid var(--berry);border-radius:var(--radius-md);padding:16px 20px;margin:12px 0 18px;}
+.prompt-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);margin-bottom:8px;}
+.prompt-text{font-size:13px;color:var(--dark);line-height:1.7;font-family:'DM Sans',monospace;white-space:pre-wrap;}
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0;}
+.cost{background:var(--white);border:1px solid var(--warm);border-radius:var(--radius-md);padding:16px;text-align:center;}
+.cost-num{font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--berry);}
+.cost-label{font-size:11.5px;color:var(--mid);margin-top:6px;}
+.tag{display:inline-block;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;}
+.tag-sage{background:#F1F4EF;color:var(--sage);border:1px solid #C8D9BE;}
+.tag-amber{background:#FEF8E8;color:#8B6800;border:1px solid #E8D8A0;}
+.tag-burg{background:#FDF0F0;color:var(--burgundy);border:1px solid #E8C0C0;}
+a{color:var(--berry);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gingham);}
+a:hover{opacity:.8;}
+ul{margin:0 0 12px 20px;}li{font-size:14.5px;margin-bottom:7px;}
+.steps-num{counter-reset:s;list-style:none;margin-left:0;}
+.steps-num li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:14px;}
+.steps-num li::before{content:counter(s);position:absolute;left:0;top:0;background:var(--berry);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.loop{background:var(--white);border:1px solid var(--warm);border-radius:var(--radius-md);padding:16px 20px;font-family:var(--font-display);font-size:15px;color:var(--dark);text-align:center;font-weight:600;}
+.dark-panel{background:var(--dark);border-radius:var(--radius-lg);padding:30px;margin-top:20px;}
+.dark-panel h2,.dark-panel h3{color:var(--cream);}
+.dark-panel p{color:#C8BDB8;}
+.dark-panel .accent{color:var(--pink);}
+.btn-cta{display:inline-block;background:var(--berry);color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:var(--radius-sm);border-bottom:none;margin-top:14px;}
+.foot{margin-top:40px;text-align:center;font-size:12px;color:var(--mid);}
+.skill-name{font-family:var(--font-display);font-weight:700;color:var(--berry);}
+code{background:#FBF0F4;color:var(--berry);font-family:'SFMono-Regular',Consolas,monospace;font-size:.86em;padding:2px 7px;border-radius:5px;border:1px solid #F3D9E2;font-weight:600;}
+.topnav{max-width:760px;margin:0 auto 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.topnav .nl{font-family:var(--font-body);font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--warm);background:var(--white);color:var(--mid);padding:8px 14px;border-radius:999px;}
+.topnav .nl.active{background:var(--berry);color:#fff;border-color:var(--berry);}
+.topnav .nl:hover{color:var(--dark);opacity:1;}
+.topnav .nl.active:hover{color:#fff;opacity:.92;}
+.ribbon{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--berry);color:#fff;border-radius:var(--radius-md);padding:14px 18px;margin:22px 0 6px;box-shadow:var(--shadow-lift);}
+.ribbon .ribbon-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--pink);color:var(--dark);padding:4px 11px;border-radius:999px;flex:none;}
+.ribbon .ribbon-txt{font-size:13.5px;font-weight:600;color:#fff;margin:0;}
+.ribbon b{color:#fff;}
+.conn{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--warm);}
+.conn:last-child{border-bottom:none;}
+.conn .ic{font-size:18px;flex:none;line-height:1.2;}
+.conn .nm{font-weight:700;}
+.conn .meta{font-size:13px;color:var(--mid);margin-top:2px;}
+.clickpath{background:#FBF7F2;border:1px dashed var(--gingham);border-radius:var(--radius-sm);padding:11px 14px;font-size:13px;margin:10px 0;}
+.clickpath b{color:var(--berry);}
+.routes{display:flex;flex-direction:column;gap:0;margin-top:4px;}
+.note{font-size:13px;color:var(--mid);background:var(--cream);border-radius:var(--radius-sm);padding:11px 14px;margin:10px 0;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="nl" href="ceo-dashboard.html">Demo CEO Dashboard</a>
+  <a class="nl active" href="ceo-dashboard-setup-guide.html">Setup Guide</a>
+</nav>
+
+<div class="wrap">
+
+  <span class="badge">Free Guide · @vibha.in.progress</span>
+  <h1 style="margin-top:16px;">The CEO Dashboard</h1>
+  <div class="divider"></div>
+  <p class="lead">One screen that shows every team, every commitment, every stuck approval and every email you owe a reply, built from the files your team already makes. No project tool nobody updates. No daily standups. This is the whole setup: every connector, every prompt to copy, and the exact clicks. Almost all of it is built into Claude, so there is barely anything to install.</p>
+
+  <div class="ribbon">
+    <span class="ribbon-tag">Works at any size</span>
+    <p class="ribbon-txt">Solo or a tiny team? You do <b>not</b> need five departments. Even one folder of your own work runs this. Scroll to <b>Start smallest</b> at the end.</p>
+  </div>
+
+  <!-- WHAT YOU'RE BUILDING -->
+  <div class="section">
+    <div class="step-tag">What you're building</div>
+    <h2>One loop, three pieces</h2>
+    <div class="loop">Drop files&nbsp; →&nbsp; See the board&nbsp; →&nbsp; Get briefed&nbsp; →&nbsp; (repeat)</div>
+    <p style="margin-top:14px;">It runs on three things working together: <span class="skill-name">The Listener</span> reads your files, <span class="skill-name">The Control Room</span> turns them into one live dashboard, and <span class="skill-name">The Chief of Staff</span> briefs you every morning. The Listener, the dashboard and the morning brief are all native to Claude. The only optional add-ons are free, open-source connectors if you want more power later.</p>
+  </div>
+
+  <!-- COST -->
+  <div class="section">
+    <div class="step-tag">What it costs</div>
+    <h2>Almost entirely free</h2>
+    <div class="cost-grid">
+      <div class="cost"><div class="cost-num">Free</div><div class="cost-label">Google Drive folder, Scheduled Tasks and the live dashboard are all built into Claude</div></div>
+      <div class="cost"><div class="cost-num">Your plan</div><div class="cost-label">Slack is optional and uses the paid plan you already have, nothing extra to buy</div></div>
+      <div class="cost"><div class="cost-num">Free, optional</div><div class="cost-label">The power add-ons (Filesystem, Google Docs, chart server) are free and open source</div></div>
+    </div>
+    <p>No API keys, no per-seat software, no agency retainer. The only thing you pay for is the Claude subscription the whole thing runs on.</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="section">
+    <div class="step-tag">Step 1</div>
+    <h2>The folder, the connection, the project</h2>
+    <ol class="steps-num">
+      <li>Make <b>one shared Google Drive folder</b>, name it <b>"Team Status"</b>, and tell everyone to drop the sheets, docs and notes they already make into it. Any format. No new habits.</li>
+      <li>Connect it to Claude. <div class="clickpath"><b>Click path:</b> open <a href="https://claude.ai">Claude</a> → <code>Settings</code> → <code>Connectors</code> → find <a href="https://claude.com/connectors/google-drive">Google Drive</a> → <code>Connect</code> → pick your Google account → allow read access. Done once.</div></li>
+      <li><b>Optional:</b> if your team lives in Slack, connect that too. <div class="clickpath"><b>Click path:</b> <code>Settings</code> → <code>Connectors</code> → <a href="https://claude.com/claude-for-slack">Slack</a> → <code>Connect</code>. Note: Slack works on any paid plan, but an admin has to switch it on first.</div></li>
+      <li>Make a home for it. <div class="clickpath"><b>Click path:</b> sidebar → <code>Projects</code> → <code>New project</code> → name it <b>"CEO Dashboard"</b> → open <code>Project instructions</code> → paste the box below.</div></li>
+    </ol>
+    <div class="prompt-box">
+      <div class="prompt-label">Paste into Project instructions</div>
+      <div class="prompt-text">You are my operations Listener. I keep my team's work in a shared folder (Google Drive, my computer, or Google Docs and Sheets). Read every file in it: spreadsheets, docs, PDFs and any Slack updates.
+
+For each file pull out: who is responsible, what they committed to, what has been delivered, what has not landed yet, what is off schedule, and any line that needs a decision or a reply from me.
+
+Sort everything by business function (Sales, Marketing, Design, Delivery, Finance and Ops, or whatever functions my team runs on). Read only. Never edit or delete a file. Tell me which files you could not read.</div>
+    </div>
+  </div>
+
+  <!-- PLAIN ENGLISH -->
+  <div class="section">
+    <div class="step-tag">In plain English</div>
+    <h2>Wait, what are these things?</h2>
+    <p>None of this needs code. Here is what each piece actually is.</p>
+    <div class="card">
+      <div class="conn"><span class="ic">📁</span><div><div class="nm">A <b>Project</b> <span class="tag tag-sage">native</span></div><div class="meta">A saved workspace in Claude that remembers your instructions and your connected folder, so you do not re-explain it every time.</div></div></div>
+      <div class="conn"><span class="ic">🔌</span><div><div class="nm">A <b>connector</b> (MCP) <span class="tag tag-sage">free unless marked</span></div><div class="meta">How Claude plugs into an outside tool to read real data, like your Drive folder or Slack. You connect it once, then Claude can read live.</div></div></div>
+      <div class="conn"><span class="ic">📊</span><div><div class="nm">An <b>Artifact</b> <span class="tag tag-sage">native</span></div><div class="meta">A live mini-app Claude builds for you, like the dashboard. It re-reads your files and refreshes every time you open it.</div></div></div>
+      <div class="conn"><span class="ic">⏰</span><div><div class="nm">A <b>Scheduled Task</b> <span class="tag tag-sage">native</span></div><div class="meta">A job Claude runs on a timer, like writing your brief every morning. You set it once.</div></div></div>
+    </div>
+  </div>
+
+  <!-- GOOD TO KNOW -->
+  <div class="section">
+    <div class="step-tag">Good to know</div>
+    <h2>Three honest notes</h2>
+    <div class="card card-accent-sage">
+      <ul style="margin-bottom:0;">
+        <li><b>Drive is read-only.</b> Claude reads your files to build the board. It never edits or deletes anything your team made.</li>
+        <li><b>Slack needs a paid plan and an admin to switch it on.</b> So if Slack is not an option, the shared Drive folder route works for everyone.</li>
+        <li><b>Scheduled tasks run while your laptop is awake and Claude is open.</b> So the brief is waiting when you open Claude in the morning, it is not pushed to you overnight.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section">
+    <div class="step-tag">Step 2</div>
+    <h2>The three pieces, and the prompt for each</h2>
+
+    <div class="card card-accent-berry">
+      <h3><span class="skill-name">1 · The Listener</span></h3>
+      <p>Reads the folder and sorts every file by function. It is already set up if you pasted the Step 1 instructions. Pick the route that fits where your files live:</p>
+      <div class="card" style="margin:10px 0;">
+        <div class="conn"><span class="ic">☁️</span><div><div class="nm"><a href="https://claude.com/connectors/google-drive">Google Drive connector</a> <span class="tag tag-sage">easiest, native</span></div><div class="meta">Files in Drive. Zero install, connect in Settings. Best for most teams. (Step 1 above.)</div></div></div>
+        <div class="conn"><span class="ic">💻</span><div><div class="nm"><a href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem">Filesystem MCP</a> <span class="tag tag-sage">free, official</span></div><div class="meta">Files on your own computer, nothing in the cloud. The official Model Context Protocol server. One-time setup via <a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">this help article</a>.</div></div></div>
+        <div class="conn"><span class="ic">📝</span><div><div class="nm"><a href="https://github.com/a-bonus/google-docs-mcp">Google Docs / Sheets MCP</a> <span class="tag tag-sage">free</span></div><div class="meta">Deeper read of Docs and Sheets when your team works mostly in Google Workspace. Open source, install command in the repo README.</div></div></div>
+      </div>
+      <div class="prompt-box"><div class="prompt-label">Prompt (to test it is reading)</div><div class="prompt-text">Read everything in my connected "Team Status" folder. Give me one clean table grouped by function: owner, what they committed to, what is delivered, what is off schedule, and anything that needs me. Tell me which files you could not read.</div></div>
+    </div>
+
+    <div class="card card-accent-berry">
+      <h3><span class="skill-name">2 · The Control Room</span></h3>
+      <p>One prompt turns the folder into the live dashboard: a scoreboard that ranks every function, a drag-and-drop board, your approvals and your emails. Paste this in the project:</p>
+      <div class="prompt-box"><div class="prompt-label">Prompt (builds the dashboard)</div><div class="prompt-text">Build me a live CEO Control Room as a single artifact, from the files in my connected folder.
+
+1. A top row of numbers: approvals waiting on me, emails to answer, items off schedule, items delivered this week.
+2. A "By department" view that scores every function (Sales, Marketing, Design, Delivery, Finance) on how on-track it is, shown as a ranked bar chart, worst function on top in red. Make each bar clickable: tapping it opens a panel with a score gauge, a breakdown of that function's work, who is on it, and why it is behind.
+3. A "By stage" drag-and-drop board: Committed, In Progress, Delivered, Off schedule. Dragging a card updates the scores and the top numbers.
+4. A "Your desk" view: approvals with an Approve button, and emails with a drafted reply.
+5. Refresh from the latest files every time I open it. Use real values from my files; if data is missing, show the gap, do not guess.</div></div>
+      <div class="clickpath"><b>Build it, click by click:</b> paste the prompt into your <code>CEO Dashboard</code> project → Claude generates the dashboard on the right → click <code>Open in canvas</code> to see it full size → it stays pinned to the project, so opening the project reopens the live board.</div>
+      <p style="margin-bottom:0;"><a class="btn-cta" href="ceo-dashboard.html" style="margin-top:4px;">See the live dashboard →</a></p>
+    </div>
+
+    <div class="card card-accent-berry">
+      <h3><span class="skill-name">3 · The Chief of Staff</span></h3>
+      <p>The morning brief: three wins, three blockers, the one thing that needs you. Set it on a timer in Step 3.</p>
+      <div class="prompt-box"><div class="prompt-label">Prompt (the brief itself)</div><div class="prompt-text">Read my shared work folder and write me a one-page brief: 3 wins from the last working day, 3 blockers with who is stuck and on what, what is on my desk (approvals and emails waiting, functions below 40 percent on track), and the single most important thing to handle today and why it matters in money or risk terms. Under 200 words, plain language.</div></div>
+    </div>
+  </div>
+
+  <!-- MAKE IT VISUAL -->
+  <div class="section">
+    <div class="step-tag">Make it look good</div>
+    <h2>Better charts, so the board is genuinely usable</h2>
+    <p>Claude can draw clean charts inside the dashboard on its own (the scoreboard bars, the score gauges, the work-mix breakdowns). If you want richer, presentation-grade charts, add a free chart server and Claude will use it.</p>
+    <div class="card">
+      <div class="conn"><span class="ic">📈</span><div><div class="nm"><a href="https://github.com/antvis/mcp-server-chart">AntV chart server</a> <span class="tag tag-sage">free, 25+ chart types</span></div><div class="meta">Made by the AntV team. Install with <code>npx -y @antv/mcp-server-chart</code>. Gives Claude bar, column, line, donut, funnel and more for proper dashboards.</div></div></div>
+      <div class="conn"><span class="ic">⚡</span><div><div class="nm"><a href="https://github.com/GongRzhe/Quickchart-MCP-Server">QuickChart MCP</a> <span class="tag tag-sage">free</span></div><div class="meta">A lighter alternative that turns data into chart images you can drop into any report.</div></div></div>
+    </div>
+    <div class="prompt-box"><div class="prompt-label">Prompt (after adding a chart server)</div><div class="prompt-text">Use the chart server to render my department scoreboard as a ranked bar chart and each function's work mix as a donut, and put them in the Control Room dashboard.</div></div>
+  </div>
+
+  <!-- SHARE IT -->
+  <div class="section">
+    <div class="step-tag">So the team can see it too</div>
+    <h2>Share the board so others can track it</h2>
+    <p>The dashboard is yours by default. When you want the team to see the same picture, you have two clean routes.</p>
+    <div class="card">
+      <div class="conn"><span class="ic">🔗</span><div><div class="nm">Publish the dashboard as a link <span class="tag tag-sage">native</span></div><div class="meta">Anyone you send it to can open it, no Claude account needed. <b>Click path:</b> open the artifact → <code>Publish</code> → copy the public link. <a href="https://support.claude.com/en/articles/9547008-publish-and-share-artifacts">Help article</a>. Note: a published board is a shareable snapshot view; your own copy stays live and refreshes.</div></div></div>
+      <div class="conn"><span class="ic">🟢</span><div><div class="nm">Push it to a Google Sheet the team already opens <span class="tag tag-sage">trackable</span></div><div class="meta">Ask Claude to write the board into a shared Sheet so everyone can watch the same numbers update. Good when the team wants to track progress without opening Claude.</div></div></div>
+    </div>
+    <div class="prompt-box"><div class="prompt-label">Prompt</div><div class="prompt-text">Write the current board into a Google Sheet called "CEO Dashboard, shared": one tab per function with owner, committed, delivered, off schedule, and the on-track score. Keep it updated when I ask.</div></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section">
+    <div class="step-tag">Step 3 · make it run itself</div>
+    <h2>Put the morning brief on autopilot</h2>
+    <p>So the brief is ready before your coffee, schedule it once.</p>
+    <div class="clickpath"><b>Click path:</b> <code>Settings</code> → <code>Scheduled Tasks</code> → <code>New task</code> → paste the prompt below → set it to run <b>every morning</b> (say 7:00am) → <code>Save</code>.</div>
+    <div class="prompt-box"><div class="prompt-label">Paste as the scheduled task</div><div class="prompt-text">Every morning, read my shared work folder and write me a one-page brief: 3 wins from the last working day, 3 blockers with who is stuck and on what, what is on my desk (approvals and emails waiting, functions below 40 percent on track), and the single most important thing to handle today and why it matters in money or risk terms. Keep it under 200 words, plain language, no filler.</div></div>
+    <p>Now the brief writes itself. Remember the honest note: it runs while your laptop is awake and Claude is open, so it is waiting when you open up in the morning.</p>
+  </div>
+
+  <!-- TOOLKIT -->
+  <div class="section">
+    <div class="step-tag">Every link in one place</div>
+    <h2>Your toolkit</h2>
+    <div class="card">
+      <ul style="margin-bottom:0;">
+        <li><a href="https://claude.ai">Claude</a>, where the whole thing runs</li>
+        <li><a href="https://claude.com/connectors/google-drive">Google Drive connector</a>, reads your shared folder (free, native, read-only)</li>
+        <li><a href="https://claude.com/claude-for-slack">Slack connector</a>, optional second input (paid plan, admin enables)</li>
+        <li><a href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem">Filesystem MCP</a>, reads files on your own computer (free, official)</li>
+        <li><a href="https://github.com/a-bonus/google-docs-mcp">Google Docs / Sheets MCP</a>, deeper Workspace read (free)</li>
+        <li><a href="https://github.com/antvis/mcp-server-chart">AntV chart server</a>, presentation-grade charts (free)</li>
+        <li><a href="https://support.claude.com/en/articles/9547008-publish-and-share-artifacts">Publish and share an artifact</a>, send the board as a link (native)</li>
+        <li><a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">Adding a local MCP server</a>, the exact clicks for Filesystem and chart servers</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- START SMALLEST -->
+  <div class="section">
+    <div class="step-tag">Start smallest</div>
+    <h2>Solo, or just you and a couple of people?</h2>
+    <p>You do not need five departments or Slack or a chart server. The three-minute version: make one folder of your own work (or your contractors'), connect Google Drive, paste the Listener instructions, then the Control Room prompt. One screen, one person, same idea. Add the rest only when the team grows.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="dark-panel">
+    <h2>Want me to set this up <span class="accent">with</span> you?</h2>
+    <p style="margin-top:8px;">Not everyone wants to wire up folders, connectors and prompts themselves, and that is completely fine. If you would rather have it built <em>for</em> your business, with the functions, the scoreboard and the morning brief tuned to how your team actually works, book a paid working session with me. We set the whole loop up together, on your real files.</p>
+    <a class="btn-cta" href="https://www.vibha.is/taking-meetings">Book a session → vibha.is/taking-meetings</a>
+  </div>
+
+  <div class="foot">Made by Vibha · @vibha.in.progress · save this, you'll come back to it</div>
+
+</div>
+</body>
+</html>
